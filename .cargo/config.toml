@@ -1,0 +1,12 @@
+[build]
+# Switch to a target that doesn't have a C runtime by default
+target = "x86_64-unknown-none"
+
+[unstable]
+# Rebuilds 'core' so it doesn't look for unwinding/std
+build-std = ["core", "alloc"]
+
+[target.'cfg(all())']
+rustflags = [
+    "-C", "panic=abort",
+]
