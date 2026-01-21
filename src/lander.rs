@@ -3,6 +3,7 @@ use crate::helper;
 struct Lander {
     y: i32,
     fuel: i32,
+    velocity: i32,
 }
 
 const GRAVITY: i32 = -2;
@@ -16,13 +17,15 @@ enum ThrustStatus {
 
 impl Lander {
     fn update(&mut self, thrust_status: &ThrustStatus) {
-        let mut velocity = GRAVITY;
+        let mut acceleration = GRAVITY;
 
         if *thrust_status == ThrustStatus::On && self.fuel > 0 {
-            velocity += THRUST;
+            acceleration += THRUST;
+            self.velocity += acceleration;
             self.fuel -= 1;
         }
 
-        self.y = helper::normalize_negative(velocity);
+        self.velocity += acceleration;
+        self.y = helper::normalize_negative(self.velocity);
     }
 }
