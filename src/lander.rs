@@ -1,6 +1,6 @@
 use crate::helper;
 
-struct Lander {
+pub struct Lander {
     y: i32,
     fuel: i32,
     velocity: i32,
@@ -10,13 +10,21 @@ const GRAVITY: i32 = -2;
 const THRUST: i32 = 5;
 
 #[derive(PartialEq)]
-enum ThrustStatus {
+pub enum ThrustStatus {
     On,
     Off,
 }
 
 impl Lander {
-    fn update(&mut self, thrust_status: &ThrustStatus) {
+    pub fn new() -> Self {
+        Self {
+            y: 100,
+            fuel: 30,
+            velocity: 0,
+        }
+    }
+
+    pub fn update(&mut self, thrust_status: &ThrustStatus) {
         let mut acceleration = GRAVITY;
 
         if *thrust_status == ThrustStatus::On && self.fuel > 0 {
