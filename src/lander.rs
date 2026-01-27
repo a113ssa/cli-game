@@ -1,13 +1,13 @@
 use crate::helper;
 
 pub struct Lander {
-    y: i32,
-    fuel: i32,
-    velocity: i32,
+    pub y: i32,
+    pub fuel: i32,
+    pub velocity: i32,
 }
 
-const GRAVITY: i32 = -2;
-const THRUST: i32 = 5;
+const GRAVITY: i32 = -1;
+const THRUST: i32 = 3;
 
 #[derive(PartialEq)]
 pub enum ThrustStatus {
@@ -18,7 +18,7 @@ pub enum ThrustStatus {
 impl Lander {
     pub fn new() -> Self {
         Self {
-            y: 100,
+            y: 30,
             fuel: 30,
             velocity: 0,
         }

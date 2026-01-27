@@ -3,6 +3,7 @@
 
 use::core::panic::PanicInfo;
 
+
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
     loop{}
@@ -13,6 +14,8 @@ pub extern "C" fn _start() -> ! {
     let mut lander = lander::Lander::new();
     let mut input = input::Input::new();
     loop {
+        draw::draw_lander(&lander);
+
         let thrust_status = input.thrust_or_space_pressed();
 
         lander.update(&thrust_status);
@@ -22,3 +25,4 @@ pub extern "C" fn _start() -> ! {
 mod helper;
 mod lander;
 mod input;
+mod draw;
