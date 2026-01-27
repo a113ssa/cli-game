@@ -33,7 +33,7 @@ pub fn syscall_read(fd: i32, buf: &mut [u8]) -> isize {
     ret
 }
 
-pub fn syscall_write(fd: i32, buf: &[u8]) {
+fn syscall_write(fd: i32, buf: &[u8]) {
     unsafe {
         asm!(
             "syscall",
@@ -46,4 +46,36 @@ pub fn syscall_write(fd: i32, buf: &[u8]) {
             lateout("rax") _,
         );
     }
+}
+
+pub fn print(s: &str) {
+    syscall_write(STDOUT, s.as_bytes());
+}
+
+pub fn print_int(mut n: i32) {
+    if n == 0 {
+        print("0");
+        return;
+    }
+
+    if n < 0 {
+        print("-");
+        // make number positive for later transformation
+        n = -n;
+    }
+
+    // amount of chars for i32 number
+    let int_char_amount = 11;
+    // add 1 padding to char amount for safety
+    let mut buf = [0u8, int_char_amount + 1];
+    let mut index = int_char_amount as usize;
+
+    while n > 0 {
+        // take last digit place
+        buf[index] = (n % 10) as u8 + b'0';
+        n /= 10;
+        index -= 1;
+    }
+
+    syscall_write(STDOUT, &buf[index+1..]);
 }
