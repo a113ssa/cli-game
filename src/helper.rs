@@ -27,6 +27,8 @@ pub fn syscall_read(fd: i32, buf: &mut [u8]) -> isize {
             in("rsi") buf.as_mut_ptr(),
             in("rdx") buf.len(),
             lateout("rax") ret,
+            lateout("rcx") _,
+            lateout("r11") _,
         );
     }
 
