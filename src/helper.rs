@@ -65,10 +65,10 @@ pub fn print_int(mut n: i32) {
     }
 
     // amount of chars for i32 number
-    let int_char_amount = 11;
+    const INT_CHAR_AMOUNT: u8 = 11;
     // add 1 padding to char amount for safety
-    let mut buf = [0u8, int_char_amount + 1];
-    let mut index = int_char_amount as usize;
+    let mut buf = [0u8; INT_CHAR_AMOUNT as usize + 1];
+    let mut index = INT_CHAR_AMOUNT as usize;
 
     while n > 0 {
         // take last digit place
