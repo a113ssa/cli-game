@@ -23,6 +23,7 @@ pub fn draw_lander(lander: &Lander) {
     // print velocity stat
     print(VELOCITY);
     print_int(lander.velocity);
+    print("       \n")
 }
 
 
